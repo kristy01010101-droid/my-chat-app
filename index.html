@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Мой Чат</h2>
+    <div id="chatBox" style="border:1px solid #ccc; height:200px; overflow:auto; padding:10px; margin-bottom:10px;"></div>
+    <input id="userInp" type="text" placeholder="Привет...">
+    <button onclick="send()">Отправить</button>
+
+    <script>
+        async function send() {
+            const input = document.getElementById('userInp');
+            const box = document.getElementById('chatBox');
+            const text = input.value;
+            if (!text) return;
+
+            box.innerHTML += "<div><b>Вы:</b> " + text + "</div>";
+            input.value = "";
+
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+            box.innerHTML += "<div><b>Бот:</b> " + data.reply + "</div>";
+        }
+    </script>
+</body>
+</html>
